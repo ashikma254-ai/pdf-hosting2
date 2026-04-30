@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>PDF HOSTING - Next Gen Storage</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Hind+Siliguri:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary: #6366f1;
+            --secondary: #a855f7;
+            --dark: #020617;
+            --glass: rgba(15, 23, 42, 0.8);
+        }
+        
+        body {
+            font-family: 'Hind Siliguri', sans-serif;
+            background: radial-gradient(circle at top right, #1e1b4b, #020617);
+            color: #f1f5f9;
+            min-height: 100vh;
+            margin: 0;
+            overflow-x: hidden;
+        }
+
+        .orbitron { font-family: 'Orbitron', sans-serif; }
+
+        /* Glassmorphism Effect */
+        .glass-panel {
+            background: var(--glass);
+            backdrop-filter: blur(25px);
+            -webkit-backdrop-filter: blur(25px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.8);
+        }
+
+        /* Circular Meter Animation */
+        .meter-svg { transform: rotate(-90deg); }
+        .meter-circle {
+            transition: stroke-dashoffset 1s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        /* Custom Mobile Adjustments */
+        @media (max-width: 768px) {
+            .container-main {
+                flex-direction: column;
+                border-radius: 0;
+                min-height: 100vh;
+            }
+            .sidebar {
+                width: 100% !important;
+                padding: 1.5rem !important;
+                border-right: none !important;
+                border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            }
+        }
+
+        /* Glow Animations */
+        .glow-button {
+            box-shadow: 0 0 15px rgba(99, 102, 241, 0.4);
+            transition: all 0.3s ease;
+        }
+        .glow-button:hover {
+            box-shadow: 0 0 25px rgba(99, 102, 241, 0.7);
+            transform: translateY(-2px);
+        }
+    </style>
+</head>
+<body class="flex items-center justify-center">
+
+    <div class="container-main glass-panel w-full max-w-5xl md:m-6 flex flex-col md:flex-row md:rounded-[2.5rem] overflow-hidden">
+        
+        <div class="sidebar w-full md:w-[320px] bg-black/40 p-10 flex flex-col items-center border-r border-white/5">
+            <div class="mb-8 text-center">
+                <h1 class="orbitron text-2xl font-black text-white tracking-tighter">PDF <span class="text-indigo-500">HOST</span></h1>
+                <p class="text-[10px] text-gray-500 uppercase tracking-[0.3em] font-bold">Secure Cloud v3.0</p>
+            </div>
+
+            <div class="relative flex items-center justify-center mb-10">
+                <svg class="w-44 h-44 meter-svg">
+                    <circle cx="88" cy="88" r="78" stroke="rgba(255,255,255,0.05)" stroke-width="10" fill="transparent" />
+                    <circle id="storage-circle" cx="88" cy="88" r="78" stroke="url(#gradient)" stroke-width="12" fill="transparent" 
+                        stroke-dasharray="490" stroke-dashoffset="490" stroke-linecap="round" class="meter-circle" />
+                    <defs>
+                        <linearGradient id="gradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="#6366f1" />
+                            <stop offset="100%" stop-color="#a855f7" />
+                        </linearGradient>
+                    </defs>
+                </svg>
+                <div class="absolute text-center">
+                    <span id="percent-val" class="orbitron text-4xl font-black text-white block">100%</span>
+                    <span class="text-[9px] uppercase tracking-widest text-gray-400 font-bold">Free Space</span>
+                </div>
+            </div>
+
+            <div class="w-full space-y-4">
+                <div class="bg-indigo-500/5 rounded-2xl p-4 border border-indigo-500/10">
+                    <p class="text-[10px] text-indigo-400 uppercase font-bold mb-1 tracking-widest">Storage Used</p>
+                    <p id="used-mb" class="orbitron text-lg font-bold">0.00 MB</p>
+                </div>
+                <div class="bg-emerald-500/5 rounded-2xl p-4 border border-emerald-500/10">
+                    <p class="text-[10px] text-emerald-400 uppercase font-bold mb-1 tracking-widest">Total Limit</p>
+                    <p class="orbitron text-lg font-bold">1024 MB</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="flex-1 p-6 md:p-14">
+            <div class="max-w-2xl mx-auto">
+                <header class="mb-12">
+                    <h2 class="text-3xl md:text-4xl font-bold text-white mb-3 tracking-tight">পিডিএফ হোস্টিং সার্ভিস</h2>
+                    <p class="text-gray-400 text-sm leading-relaxed">সহজেই ফাইল আপলোড করুন এবং রিয়েল-টাইম ডাউনলোড লিঙ্ক জেনারেট করুন। আপনার নিরাপত্তা আমাদের অগ্রাধিকার।</p>
+                </header>
+
+                <div id="drop-zone" class="relative group border-2 border-dashed border-indigo-500/20 bg-indigo-500/[0.02] rounded-[2rem] p-10 md:p-20 text-center transition-all hover:border-indigo-500 hover:bg-indigo-500/10 cursor-pointer">
+                    <input type="file" id="pdf-input" class="hidden" accept=".pdf">
+                    
+                    <div id="status-idle">
+                        <div class="w-20 h-20 bg-indigo-600/20 rounded-3xl flex items-center justify-center mx-auto mb-6 group-hover:rotate-12 transition-transform">
+                            <i class="fas fa-upload text-3xl text-indigo-400"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-2">ফাইল সিলেক্ট করুন</h3>
+                        <p class="text-gray-500 text-sm">PDF ফাইল এখানে ড্র্যাগ করুন অথবা ক্লিক করুন</p>
+                    </div>
+
+                    <div id="status-uploading" class="hidden">
+                        <div class="flex items-center justify-center mb-6">
+                            <div class="w-12 h-12 border-4 border-indigo-500/20 border-t-indigo-500 rounded-full animate-spin"></div>
+                        </div>
+                        <p id="file-name-display" class="text-indigo-300 font-bold mb-4 truncate text-sm px-4"></p>
+                        <div class="w-full bg-white/5 rounded-full h-3 mb-2 overflow-hidden">
+                            <div id="progress-bar" class="bg-indigo-500 h-full glow-bar transition-all" style="width: 0%"></div>
+                        </div>
+                        <p id="upload-percent" class="orbitron text-xs font-bold text-indigo-400">0%</p>
+                    </div>
+                </div>
+
+                <div id="link-area" class="mt-8 hidden animate-in fade-in slide-in-from-bottom-4 duration-500">
+                    <div class="bg-emerald-500/10 border border-emerald-500/20 p-6 rounded-3xl">
+                        <p class="text-xs font-bold text-emerald-400 uppercase tracking-widest mb-3">Download Link Ready</p>
+                        <div class="flex flex-col sm:flex-row gap-3">
+                            <input type="text" id="final-link" class="flex-1 bg-black/40 border border-white/10 rounded-xl p-4 text-sm text-white focus:outline-none focus:border-indigo-500" readonly>
+                            <button onclick="copyToClipboard()" class="bg-white text-black px-8 py-4 rounded-xl font-bold hover:bg-emerald-400 transition-all">Copy</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-12 grid grid-cols-1 sm:grid-cols-3 gap-6 pt-8 border-t border-white/5">
+                    <div class="flex items-center gap-3 text-gray-500">
+                        <i class="fas fa-bolt text-indigo-500 text-xs"></i>
+                        <span class="text-[10px] font-bold uppercase tracking-wider">Fast Hosting</span>
+                    </div>
+                    <div class="flex items-center gap-3 text-gray-500">
+                        <i class="fas fa-shield-halved text-indigo-500 text-xs"></i>
+                        <span class="text-[10px] font-bold uppercase tracking-wider">Encrypted</span>
+                    </div>
+                    <div class="flex items-center gap-3 text-gray-500">
+                        <i class="fas fa-history text-indigo-500 text-xs"></i>
+                        <span class="text-[10px] font-bold uppercase tracking-wider">Auto-Clean</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+        import { getStorage, ref, uploadBytesResumable, getDownloadURL } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-storage.js";
+        import { getDatabase, ref as dbRef, set, push, onValue } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-database.js";
+
+        // আপনার ফায়ারবেস কনফিগারেশন (আপনার প্রজেক্টের অরিজিনাল কি গুলো এখানে দিন)
+        const firebaseConfig = {
+            databaseURL: "https://pdf-hosting-c54ce-default-rtdb.firebaseio.com/",
+            apiKey: "YOUR_API_KEY", 
+            projectId: "pdf-hosting-c54ce",
+            storageBucket: "pdf-hosting-c54ce.appspot.com",
+            appId: "YOUR_APP_ID" 
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const storage = getStorage(app);
+        const database = getDatabase(app);
+
+        // Elements
+        const pdfInput = document.getElementById('pdf-input');
+        const dropZone = document.getElementById('drop-zone');
+        const statusIdle = document.getElementById('status-idle');
+        const statusUploading = document.getElementById('status-uploading');
+        const progressBar = document.getElementById('progress-bar');
+        const uploadPercent = document.getElementById('upload-percent');
+        const linkArea = document.getElementById('link-area');
+        const finalLink = document.getElementById('final-link');
+        
+        // Meter Elements
+        const storageCircle = document.getElementById('storage-circle');
+        const percentValText = document.getElementById('percent-val');
+        const usedMBText = document.getElementById('used-mb');
+
+        const CAPACITY_MB = 1024; // 1GB Limit
+
+        // রিয়েলটাইম স্টোরেজ ট্র্যাকিং
+        onValue(dbRef(database, 'pdf/'), (snapshot) => {
+            let totalBytes = 0;
+            const data = snapshot.val();
+            if (data) {
+                Object.values(data).forEach(file => {
+                    totalBytes += parseFloat(file.raw_size || 0);
+                });
+            }
+            updateMeter(totalBytes);
+        });
+
+        function updateMeter(bytes) {
+            const usedMB = bytes / (1024 * 1024);
+            const usedPercent = (usedMB / CAPACITY_MB) * 100;
+            const freePercent = 100 - usedPercent;
+
+            usedMBText.innerText = usedMB.toFixed(2) + " MB";
+            percentValText.innerText = Math.floor(freePercent) + "%";
+
+            // Circle calculation (490 is dasharray)
+            const offset = 490 - (490 * usedPercent) / 100;
+            storageCircle.style.strokeDashoffset = offset;
+        }
+
+        dropZone.onclick = () => pdfInput.click();
+
+        pdfInput.onchange = (e) => {
+            const file = e.target.files[0];
+            if (file && file.type === "application/pdf") {
+                startUpload(file);
+            }
+        };
+
+        function startUpload(file) {
+            const fileRef = ref(storage, 'pdfs/' + Date.now() + "_" + file.name);
+            const task = uploadBytesResumable(fileRef, file);
+
+            statusIdle.classList.add('hidden');
+            statusUploading.classList.remove('hidden');
+            linkArea.classList.add('hidden');
+            document.getElementById('file-name-display').innerText = file.name;
+
+            task.on('state_changed', 
+                (snap) => {
+                    const progress = (snap.bytesTransferred / snap.totalBytes) * 100;
+                    progressBar.style.width = progress + '%';
+                    uploadPercent.innerText = Math.round(progress) + "%";
+                },
+                (err) => { alert("Error: " + err.message); resetUI(); },
+                () => {
+                    getDownloadURL(task.snapshot.ref).then((url) => {
+                        saveData(file.name, url, file.size);
+                        showResult(url);
+                    });
+                }
+            );
+        }
+
+        function saveData(name, url, size) {
+            const listRef = dbRef(database, 'pdf');
+            const newEntry = push(listRef);
+            set(newEntry, {
+                pdf_name: name,
+                download_link: url,
+                raw_size: size,
+                readable_size: (size / (1024 * 1024)).toFixed(2) + " MB",
+                timestamp: new Date().toISOString()
+            });
+        }
+
+        function showResult(url) {
+            statusUploading.classList.add('hidden');
+            statusIdle.classList.remove('hidden');
+            linkArea.classList.remove('hidden');
+            finalLink.value = url;
+        }
+
+        function resetUI() {
+            statusUploading.classList.add('hidden');
+            statusIdle.classList.remove('hidden');
+        }
+
+        window.copyToClipboard = function() {
+            finalLink.select();
+            document.execCommand('copy');
+            alert("লিঙ্ক কপি করা হয়েছে!");
+        }
+    </script>
+</body>
+</html>
